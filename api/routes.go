@@ -1496,9 +1496,6 @@ func SetupRoutes(r *chi.Mux, db *sql.DB) {
 		r.Post("/api/v1/task/{id}/important/toggle", routeHandler.toggleImportant)
 		r.Post("/api/v1/task/{id}/add-to-my-day/toggle", routeHandler.toggleAddToMyToday)
 
-		r.Get("/api/v1/fetch-title", routeHandler.fetchWebPageTitle)
-		r.Get("/api/v1/title/sync", routeHandler.syncTitle)
-
 		r.Post("/api/v1/list/new", routeHandler.createList)
 		r.Get("/api/v1/lists", routeHandler.lists)
 		r.Post("/api/v1/list/{id}", routeHandler.updateListName)
@@ -1515,6 +1512,10 @@ func SetupRoutes(r *chi.Mux, db *sql.DB) {
 
 		r.Get("/api/v1/log", routeHandler.logs)
 		r.Post("/api/v1/log", routeHandler.createLog)
+
+		// Depreciated. Not using it anymore. Not needed anyways.
+		r.Get("/api/v1/fetch-title", routeHandler.fetchWebPageTitle)
+		r.Get("/api/v1/title/sync", routeHandler.syncTitle)
 	})
 
 }
